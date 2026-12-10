@@ -3,3 +3,4 @@ data/
 dataset_preview.jpg
 __pycache__/
 *.pyc
+*.zip
