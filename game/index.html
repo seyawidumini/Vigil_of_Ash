@@ -13,7 +13,7 @@
         }
 
         body {
-            background: radial-gradient(circle at top, #181329 0%, #090710 75%);
+            background: radial-gradient(circle at top, #1a1230 0%, #07050d 78%);
             color: #f0e8ff;
             font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
             min-height: 100vh;
@@ -22,17 +22,16 @@
             align-items: center;
             justify-content: center;
             padding: 14px;
-            overflow-x: hidden;
         }
 
         .frame {
             width: 960px;
             max-width: 100%;
-            border: 1px solid rgba(186, 146, 255, 0.25);
+            border: 1px solid rgba(186, 146, 255, 0.28);
             border-radius: 16px;
             overflow: hidden;
             background: #0d0a18;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(130, 80, 255, 0.14);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85), 0 0 50px rgba(130, 80, 255, 0.16);
             position: relative;
         }
 
@@ -40,17 +39,18 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
-            padding: 12px 18px;
-            background: linear-gradient(90deg, #130e24, #1b1331, #130e24);
-            border-bottom: 1px solid rgba(186, 146, 255, 0.18);
-            font-size: 14px;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 11px 18px;
+            background: linear-gradient(90deg, #120d22, #1c1335, #120d22);
+            border-bottom: 1px solid rgba(186, 146, 255, 0.2);
+            font-size: 13px;
         }
 
         .hud-group {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
         }
 
         .hp-wrap {
@@ -60,8 +60,8 @@
         }
 
         .hp-bar {
-            width: 150px;
-            height: 12px;
+            width: 135px;
+            height: 11px;
             background: #231a3a;
             border-radius: 99px;
             overflow: hidden;
@@ -71,7 +71,7 @@
         .hp-fill {
             height: 100%;
             width: 100%;
-            background: linear-gradient(90deg, #ff4b6e, #ff8f5c);
+            background: linear-gradient(90deg, #ff4569, #ff9957);
             transition: width 0.2s ease;
         }
 
@@ -94,20 +94,35 @@
             border-color: rgba(255, 179, 125, 0.35);
         }
 
+        .pill.combo {
+            color: #ffe680;
+            border-color: rgba(255, 230, 128, 0.45);
+            background: rgba(255, 215, 90, 0.1);
+        }
+
+        .pill.btn-pill {
+            cursor: pointer;
+            color: #e2d4ff;
+        }
+
+        .pill.btn-pill:hover {
+            background: rgba(255, 255, 255, 0.14);
+        }
+
         canvas {
             display: block;
             width: 100%;
             height: auto;
-            background: #0a0814;
+            background: #090714;
         }
 
         .grimoire {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 10px;
-            padding: 12px 16px;
-            background: #110c20;
-            border-top: 1px solid rgba(186, 146, 255, 0.18);
+            padding: 11px 16px;
+            background: #100b1e;
+            border-top: 1px solid rgba(186, 146, 255, 0.2);
         }
 
         .spell-card {
@@ -121,9 +136,9 @@
 
         .spell-card.active {
             transform: translateY(-2px);
-            border-color: #d3a8ff;
-            box-shadow: 0 0 18px rgba(190, 130, 255, 0.35);
-            background: rgba(175, 115, 255, 0.14);
+            border-color: #d8b2ff;
+            box-shadow: 0 0 20px rgba(190, 130, 255, 0.38);
+            background: rgba(175, 115, 255, 0.15);
         }
 
         .spell-title {
@@ -140,8 +155,8 @@
         .overlay {
             position: absolute;
             inset: 0;
-            background: rgba(9, 7, 18, 0.86);
-            backdrop-filter: blur(4px);
+            background: rgba(8, 6, 17, 0.88);
+            backdrop-filter: blur(5px);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -157,19 +172,26 @@
 
         .overlay h1 {
             font-size: 44px;
-            letter-spacing: 2px;
-            background: linear-gradient(180deg, #ffe7b8, #d48cff);
+            letter-spacing: 2.5px;
+            background: linear-gradient(180deg, #ffe9bc, #d68eff);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 10px;
         }
 
         .overlay p {
-            max-width: 540px;
-            color: #cfc4e8;
-            line-height: 1.55;
-            margin-bottom: 22px;
+            max-width: 580px;
+            color: #d3c8eb;
+            line-height: 1.6;
+            margin-bottom: 20px;
             font-size: 15px;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
         }
 
         .btn {
@@ -182,12 +204,25 @@
             border: none;
             border-radius: 99px;
             cursor: pointer;
-            box-shadow: 0 0 24px rgba(224, 158, 255, 0.45);
+            box-shadow: 0 0 26px rgba(224, 158, 255, 0.45);
             transition: transform 0.15s ease;
         }
 
         .btn:hover {
             transform: scale(1.04);
+        }
+
+        .btn.secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: #e6dbff;
+            border: 1px solid rgba(200, 165, 255, 0.35);
+            box-shadow: none;
+            padding: 9px 18px;
+            font-size: 13px;
+        }
+
+        .btn.secondary:hover {
+            background: rgba(255, 255, 255, 0.16);
         }
     </style>
 </head>
@@ -204,11 +239,13 @@
                     </div>
                     <span id="hpText">100</span>
                 </div>
-                <span class="pill" id="waveText">Ch. 1 — Gate: 0 / 10</span>
+                <span class="pill" id="waveText">Ch. I — Gate: 0 / 6</span>
+                <span class="pill combo" id="comboText">Chain: 0×</span>
             </div>
             <div class="hud-group">
                 <span class="pill" id="gestureText">Gesture: IDLE</span>
                 <span class="pill offline" id="wsStatus">Cam: Connecting...</span>
+                <button class="pill btn-pill" id="muteBtn">🔊 Sound</button>
             </div>
         </div>
 
@@ -217,19 +254,19 @@
         <div class="grimoire">
             <div class="spell-card" id="card-fireball">
                 <div class="spell-title" style="color:#ff944d">🔥 Fireball (Palm / 1)</div>
-                <div class="spell-sub">Crushes Frost Wraiths</div>
+                <div class="spell-sub">Crushes Ice &amp; 🔥 Boss</div>
             </div>
             <div class="spell-card" id="card-lightning">
                 <div class="spell-title" style="color:#7ce8ff">⚡ Lightning (Peace / 2)</div>
-                <div class="spell-sub">Shatters Iron Golems</div>
+                <div class="spell-sub">Shatters Armor &amp; ⚡ Boss</div>
             </div>
             <div class="spell-card" id="card-shield">
                 <div class="spell-title" style="color:#c49bff">🛡️ Shield (Fist / 3)</div>
-                <div class="spell-sub">Blocks &amp; knocks back</div>
+                <div class="spell-sub">Blocks &amp; Deflects Boss</div>
             </div>
             <div class="spell-card" id="card-heal">
                 <div class="spell-title" style="color:#7dffb3">✨ Heal (Thumbs Up / 4)</div>
-                <div class="spell-sub">Restores +25 HP (4s CD)</div>
+                <div class="spell-sub">Move: A/D, Jump: W</div>
             </div>
         </div>
 
@@ -237,78 +274,169 @@
             <h1 id="ovTitle">VIGIL OF ASH</h1>
             <p id="ovBody">
                 <em>Chapter I: The Village Gate.</em><br />
-                Ash drifts across the lantern-lit wall. Match each foe's weakness icon with your hand
-                gestures—<strong>Open Palm</strong> for Fireball, <strong>Peace Sign</strong> for Lightning,
-                <strong>Fist</strong> to raise your Shield, and <strong>Thumbs Up</strong> to Heal.
+                Night falls over Ashenvale. Move with <strong>A / D</strong> and leap with <strong>W</strong> while
+                casting spells with your hands—<strong>Palm</strong> (Fireball), <strong>Peace</strong> (Lightning),
+                <strong>Fist</strong> (Shield), and <strong>Thumbs Up</strong> (Heal).
             </p>
-            <button class="btn" id="startBtn">Begin the Vigil</button>
+            <div class="btn-row" id="ovButtons">
+                <button class="btn" id="startBtn">Begin Chapter I</button>
+            </div>
+            <div class="btn-row" id="chapterJump" style="margin-top:14px;">
+                <button class="btn secondary" onclick="launchChapter(1, true)">Ch. I: Village Gate</button>
+                <button class="btn secondary" onclick="launchChapter(2, true)">Ch. II: Frozen Forest</button>
+                <button class="btn secondary" onclick="launchChapter(3, true)">Ch. III: Shadow King</button>
+            </div>
         </div>
     </div>
 
     <script>
         const canvas = document.getElementById("game");
         const ctx = canvas.getContext("2d");
-        const W = canvas.width, H = canvas.height, GROUND_Y = 385, MAGE_X = 145;
+        const W = canvas.width, H = canvas.height, GROUND_Y = 385;
 
         const hpFill = document.getElementById("hpFill");
         const hpText = document.getElementById("hpText");
         const waveText = document.getElementById("waveText");
+        const comboText = document.getElementById("comboText");
         const gestureText = document.getElementById("gestureText");
         const wsStatus = document.getElementById("wsStatus");
+        const muteBtn = document.getElementById("muteBtn");
         const overlay = document.getElementById("overlay");
         const ovTitle = document.getElementById("ovTitle");
         const ovBody = document.getElementById("ovBody");
         const startBtn = document.getElementById("startBtn");
+        const chapterJump = document.getElementById("chapterJump");
 
-        // Background stars & drifting ash
-        const stars = Array.from({ length: 65 }, () => ({
-            x: Math.random() * W, y: Math.random() * 250, r: Math.random() * 1.6 + 0.4, phase: Math.random() * 6.28
-        }));
-        const embers = Array.from({ length: 28 }, () => ({
-            x: Math.random() * W, y: Math.random() * GROUND_Y, vy: -12 - Math.random() * 18, vx: -8 + Math.random() * 16, r: Math.random() * 2 + 1
-        }));
+        const CHAPTERS = {
+            1: {
+                name: "Ch. I — The Village Gate",
+                total: 6,
+                spawnDelay: 2.4,
+                speedMult: 1.0,
+                story: "<em>Chapter I: The Village Gate.</em><br/>Lanterns flicker against the encroaching mist. Match each foe's weakness icon—<strong>🔥 Fireball</strong> for Frost Wraiths, <strong>⚡ Lightning</strong> for Iron Golems.",
+            },
+            2: {
+                name: "Ch. II — The Frozen Forest",
+                total: 8,
+                spawnDelay: 1.85,
+                speedMult: 1.28,
+                story: "<em>Chapter II: The Frozen Forest.</em><br/>Beyond the gate, frost bites the pines and faster horrors surge from the dark. Switch spells quickly and keep moving!",
+            },
+            3: {
+                name: "Ch. III — The Shadow King",
+                total: 1,
+                spawnDelay: 99,
+                speedMult: 1.0,
+                story: "<em>Chapter III: The Shadow King.</em><br/>Under a crimson eclipse, the Shadow King rises! Wait out his <strong>Dark Shield</strong>, raise your <strong>🛡️ Fist Shield</strong> to deflect his Shadow Bolt back at him, then strike his glowing weakness!",
+            },
+        };
 
-        const TOTAL_ENEMIES = 10;
+        // --- Synthesized Web Audio SFX ---
+        let audioCtx = null, muted = false;
+        function ensureAudio() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === "suspended") audioCtx.resume();
+        }
+        function playTone(f1, f2, dur, type = "sine", vol = 0.13) {
+            if (muted) return;
+            ensureAudio();
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(f1, now);
+            osc.frequency.exponentialRampToValueAtTime(Math.max(20, f2), now + dur);
+            gain.gain.setValueAtTime(vol, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(now); osc.stop(now + dur);
+        }
+        const SFX = {
+            fireball: () => { playTone(260, 75, 0.24, "sawtooth", 0.11); playTone(140, 55, 0.28, "triangle", 0.11); },
+            lightning: () => { playTone(980, 140, 0.18, "sawtooth", 0.12); playTone(420, 90, 0.22, "square", 0.08); },
+            shield: () => { playTone(320, 540, 0.18, "triangle", 0.13); },
+            deflect: () => { playTone(520, 1040, 0.24, "triangle", 0.16); playTone(260, 680, 0.2, "sine", 0.12); },
+            bossCharge: () => { playTone(90, 210, 0.45, "sawtooth", 0.09); },
+            heal: () => { playTone(440, 660, 0.24, "sine", 0.12); setTimeout(() => playTone(660, 880, 0.26, "sine", 0.1), 90); },
+            hit: () => { playTone(120, 45, 0.22, "sawtooth", 0.16); },
+            crit: () => { playTone(520, 780, 0.14, "triangle", 0.11); },
+            win: () => { [392, 494, 587, 784].forEach((f, i) => setTimeout(() => playTone(f, f * 1.02, 0.32, "triangle", 0.12), i * 110)); },
+        };
+        muteBtn.addEventListener("click", () => { muted = !muted; muteBtn.textContent = muted ? "🔇 Muted" : "🔊 Sound"; });
+
+        // --- Scenery ---
+        const stars = Array.from({ length: 75 }, () => ({ x: Math.random() * W, y: Math.random() * 255, r: Math.random() * 1.6 + 0.4, phase: Math.random() * 6.28 }));
+        const weather = Array.from({ length: 42 }, () => ({ x: Math.random() * W, y: Math.random() * GROUND_Y, vy: 15 + Math.random() * 25, vx: -12 + Math.random() * 24, r: Math.random() * 2.3 + 0.8 }));
+        const mist = Array.from({ length: 5 }, (_, i) => ({ x: i * 240, y: GROUND_Y - 22, w: 320, speed: 12 + i * 3 }));
+
+        const mage = { x: 165, y: GROUND_Y, vx: 0, vy: 0, speed: 250, facing: 1, castAnim: 0, walkPhase: 0, stepTimer: 0 };
+        const keys = {};
+
+        let chapter = 1, nextAction = () => launchChapter(1, true);
         let gameRunning = false;
-        let hp = 100, defeated = 0, spawned = 0, spawnTimer = 0;
-        let shieldActive = false;
-        let castCooldown = 0, healCooldown = 0;
-        let activeSpell = "idle";
+        let hp = 100, defeated = 0, spawned = 0, spawnTimer = 0, combo = 0, bestCombo = 0;
+        let shieldActive = false, castCooldown = 0, healCooldown = 0, activeSpell = "idle";
         let screenShake = 0, flashAlpha = 0, flashColor = "#ffffff";
-        let enemies = [], projectiles = [], bolts = [], particles = [], floatTexts = [];
+        let enemies = [], projectiles = [], bossBolts = [], bolts = [], particles = [], floatTexts = [];
+        let boss = null;
+
+        const SPELL_COLORS = { fireball: "#ff8c3b", lightning: "#7ce8ff", shield: "#c49bff", heal: "#7dffb3", idle: "#8f6bd9" };
 
         function spawnParticles(x, y, color, count = 18, speed = 150) {
             for (let i = 0; i < count; i++) {
-                const a = Math.random() * Math.PI * 2;
-                const s = 30 + Math.random() * speed;
-                particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 25, life: 0.4 + Math.random() * 0.4, maxLife: 0.8, color, r: 2 + Math.random() * 3.5 });
+                const a = Math.random() * Math.PI * 2, s = 30 + Math.random() * speed;
+                particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 28, life: 0.35 + Math.random() * 0.45, maxLife: 0.8, color, r: 2 + Math.random() * 3.5 });
             }
         }
-
-        function addFloatText(x, y, text, color) {
-            floatTexts.push({ x, y, text, color, life: 0.9 });
+        function addFloatText(x, y, text, color) { floatTexts.push({ x, y, text, color, life: 1.05 }); }
+        function highlightCard(spell) {
+            ["fireball", "lightning", "shield", "heal"].forEach(s => document.getElementById("card-" + s).classList.toggle("active", s === spell));
         }
 
-        function highlightCard(spell) {
-            ["fireball", "lightning", "shield", "heal"].forEach(s => {
-                document.getElementById("card-" + s).classList.toggle("active", s === spell);
-            });
+        function createBoss() {
+            return {
+                x: 775, y: GROUND_Y - 82, hp: 400, maxHp: 400,
+                phase: "shielded", // shielded -> charging -> vulnerable
+                timer: 2.4,
+                weakness: "fireball",
+                bob: 0, hitFlash: 0,
+            };
         }
 
         function spawnEnemy() {
+            const cfg = CHAPTERS[chapter];
             const isIce = Math.random() < 0.5;
             enemies.push({
                 type: isIce ? "ice" : "armored",
                 weakness: isIce ? "fireball" : "lightning",
-                x: W + 40,
+                x: W + 45,
                 y: GROUND_Y - (isIce ? 56 : 44),
-                hp: 100,
-                maxHp: 100,
-                speed: isIce ? 62 + Math.random() * 16 : 46 + Math.random() * 12,
-                bob: Math.random() * 6.28,
-                hitFlash: 0,
+                hp: 100, maxHp: 100,
+                speed: (isIce ? 64 + Math.random() * 16 : 48 + Math.random() * 14) * cfg.speedMult,
+                bob: Math.random() * 6.28, hitFlash: 0,
             });
             spawned++;
+        }
+
+        function hitBoss(dmg, color, isSuper) {
+            if (!boss) return;
+            if (boss.phase !== "vulnerable") {
+                SFX.shield();
+                spawnParticles(boss.x - 45, boss.y, "#a46bff", 14, 110);
+                addFloatText(boss.x, boss.y - 75, "SHIELDED!", "#c49bff");
+                return;
+            }
+            boss.hp = Math.max(0, boss.hp - dmg);
+            boss.hitFlash = 0.22;
+            if (isSuper) { combo++; bestCombo = Math.max(bestCombo, combo); SFX.crit(); }
+            else combo = 0;
+            comboText.textContent = `Chain: ${combo}×`;
+            spawnParticles(boss.x, boss.y, color, isSuper ? 34 : 16, 220);
+            addFloatText(boss.x, boss.y - 80, isSuper ? `CRIT -${dmg}!` : `-${dmg}`, isSuper ? "#ffe680" : color);
+            if (boss.hp <= 0) {
+                spawnParticles(boss.x, boss.y, "#ffbe73", 60, 260);
+                boss = null;
+                showVictory();
+            }
         }
 
         function castSpell(spell) {
@@ -316,6 +444,7 @@
             highlightCard(spell);
 
             if (spell === "shield") {
+                if (!shieldActive) SFX.shield();
                 shieldActive = true;
                 return;
             }
@@ -325,83 +454,131 @@
                 if (healCooldown <= 0 && hp < 100) {
                     hp = Math.min(100, hp + 25);
                     healCooldown = 4.0;
-                    spawnParticles(MAGE_X, GROUND_Y - 40, "#7dffb3", 24, 110);
-                    addFloatText(MAGE_X, GROUND_Y - 90, "+25 HP", "#7dffb3");
+                    mage.castAnim = 0.25;
+                    SFX.heal();
+                    spawnParticles(mage.x, mage.y - 42, "#7dffb3", 28, 120);
+                    addFloatText(mage.x, mage.y - 96, "+25 HP", "#7dffb3");
                 }
                 return;
             }
 
-            if (castCooldown > 0 || enemies.length === 0) return;
+            if (castCooldown > 0) return;
 
-            // Target closest enemy
-            enemies.sort((a, b) => a.x - b.x);
-            const target = enemies[0];
+            // Target closest enemy, or the Shadow King in Chapter 3
+            let target = null, isBossTarget = false;
+            if (enemies.length > 0) {
+                enemies.sort((a, b) => Math.abs(a.x - mage.x) - Math.abs(b.x - mage.x));
+                target = enemies[0];
+            } else if (boss) {
+                target = boss; isBossTarget = true;
+            } else return;
+
+            mage.facing = target.x >= mage.x ? 1 : -1;
+            mage.castAnim = 0.25;
 
             if (spell === "fireball") {
-                castCooldown = 0.55;
-                projectiles.push({ x: MAGE_X + 32, y: GROUND_Y - 52, target, speed: 620 });
-                spawnParticles(MAGE_X + 32, GROUND_Y - 52, "#ff8c3b", 12, 90);
+                castCooldown = 0.5;
+                SFX.fireball();
+                projectiles.push({ x: mage.x + 28 * mage.facing, y: mage.y - 54, target, isBossTarget, speed: 680 });
+                spawnParticles(mage.x + 28 * mage.facing, mage.y - 54, "#ff8c3b", 14, 95);
             } else if (spell === "lightning") {
-                castCooldown = 0.65;
-                const dmg = target.weakness === "lightning" ? 100 : 35;
-                applyDamage(target, dmg, "#7ce8ff", target.weakness === "lightning");
+                castCooldown = 0.6;
+                SFX.lightning();
+                const isSuper = target.weakness === "lightning";
+                if (isBossTarget) hitBoss(isSuper ? 90 : 30, "#7ce8ff", isSuper);
+                else applyDamage(target, isSuper ? 100 : 35, "#7ce8ff", isSuper);
                 bolts.push({ x: target.x, y: target.y, life: 0.28 });
-                screenShake = 6;
-                flashAlpha = 0.16;
-                flashColor = "#7ce8ff";
+                screenShake = 7; flashAlpha = 0.16; flashColor = "#7ce8ff";
             }
         }
 
         function applyDamage(enemy, dmg, color, isSuper) {
             enemy.hp -= dmg;
             enemy.hitFlash = 0.2;
-            spawnParticles(enemy.x, enemy.y, color, isSuper ? 28 : 14, isSuper ? 200 : 120);
-            addFloatText(enemy.x, enemy.y - 45, isSuper ? `CRIT -${dmg}!` : `-${dmg}`, isSuper ? "#ffe680" : color);
+            if (isSuper) { combo++; bestCombo = Math.max(bestCombo, combo); SFX.crit(); }
+            else combo = 0;
+            comboText.textContent = `Chain: ${combo}×`;
+            spawnParticles(enemy.x, enemy.y, color, isSuper ? 30 : 14, isSuper ? 210 : 120);
+            addFloatText(enemy.x, enemy.y - 48, isSuper ? `CRIT -${dmg}!` : `-${dmg}`, isSuper ? "#ffe680" : color);
+
             if (enemy.hp <= 0) {
                 defeated++;
                 enemies = enemies.filter(e => e !== enemy);
-                waveText.textContent = `Ch. 1 — Gate: ${defeated} / ${TOTAL_ENEMIES}`;
-                if (defeated >= TOTAL_ENEMIES) endGame(true);
+                waveText.textContent = `${CHAPTERS[chapter].name}: ${defeated} / ${CHAPTERS[chapter].total}`;
+                if (defeated >= CHAPTERS[chapter].total) advanceChapter();
             }
         }
 
-        function startGame() {
-            hp = 100; defeated = 0; spawned = 0; spawnTimer = 0.8;
+        function launchChapter(ch, fullReset = false) {
+            ensureAudio();
+            chapter = ch;
+            if (fullReset) { hp = 100; combo = 0; bestCombo = 0; }
+            else { hp = Math.min(100, hp + 30); }
+            defeated = 0; spawned = 0; spawnTimer = 0.8;
+            mage.x = 165; mage.y = GROUND_Y; mage.vx = 0; mage.vy = 0; mage.facing = 1;
             castCooldown = 0; healCooldown = 0; shieldActive = false;
-            enemies = []; projectiles = []; bolts = []; particles = []; floatTexts = [];
-            waveText.textContent = `Ch. 1 — Gate: 0 / ${TOTAL_ENEMIES}`;
+            enemies = []; projectiles = []; bossBolts = []; bolts = []; particles = []; floatTexts = [];
+            boss = ch === 3 ? createBoss() : null;
+            waveText.textContent = ch === 3 ? "Ch. III — Shadow King" : `${CHAPTERS[ch].name}: 0 / ${CHAPTERS[ch].total}`;
+            comboText.textContent = `Chain: ${combo}×`;
             overlay.classList.add("hidden");
             gameRunning = true;
         }
 
-        function endGame(won) {
+        function advanceChapter() {
             gameRunning = false;
-            ovTitle.textContent = won ? "THE GATE HOLDS" : "THE VILLAGE FALLS";
-            ovBody.innerHTML = won
-                ? `Dawn breaks over the ash. You defeated all ${TOTAL_ENEMIES} creatures at the Village Gate with <strong>${hp} HP</strong> remaining!`
-                : `The darkness breached the gate after you felled <strong>${defeated}/${TOTAL_ENEMIES}</strong> foes. Raise your hands and try again.`;
-            startBtn.textContent = won ? "Play Chapter I Again" : "Retry Chapter I";
+            SFX.win();
+            const nextCh = chapter + 1;
+            ovTitle.textContent = chapter === 1 ? "THE GATE HOLDS" : "THE FROST RECEDES";
+            ovBody.innerHTML = CHAPTERS[nextCh].story;
+            startBtn.textContent = nextCh === 2 ? "Enter Chapter II" : "Face the Shadow King";
+            nextAction = () => launchChapter(nextCh, false);
+            chapterJump.style.display = "none";
             overlay.classList.remove("hidden");
         }
 
-        startBtn.addEventListener("click", startGame);
+        function showVictory() {
+            gameRunning = false;
+            SFX.win();
+            ovTitle.textContent = "DAWN OVER ASHENVALE";
+            ovBody.innerHTML = `The Shadow King shatters into drifting embers! You completed all 3 chapters of <strong>Vigil of Ash</strong> with <strong>${hp} HP</strong> left and a best arcane chain of <strong>${bestCombo}×</strong>.`;
+            startBtn.textContent = "Play Again (Chapter I)";
+            nextAction = () => launchChapter(1, true);
+            chapterJump.style.display = "flex";
+            overlay.classList.remove("hidden");
+        }
 
-        // Keyboard fallback (1-4) so anyone can also test without a webcam
+        function showDefeat() {
+            gameRunning = false;
+            ovTitle.textContent = "THE VIGIL FALLS";
+            ovBody.innerHTML = `Darkness overwhelmed you during <strong>${CHAPTERS[chapter].name}</strong>. Raise your hands and weave the runes once more.`;
+            startBtn.textContent = `Retry Chapter ${["", "I", "II", "III"][chapter]}`;
+            nextAction = () => launchChapter(chapter, true);
+            chapterJump.style.display = "flex";
+            overlay.classList.remove("hidden");
+        }
+
+        startBtn.addEventListener("click", () => nextAction());
+
         window.addEventListener("keydown", e => {
+            keys[e.key.toLowerCase()] = true;
             if (e.key === "1") castSpell("fireball");
             if (e.key === "2") castSpell("lightning");
             if (e.key === "3") castSpell("shield");
             if (e.key === "4") castSpell("heal");
+            if ((e.key.toLowerCase() === "w" || e.key === "ArrowUp") && mage.y >= GROUND_Y - 1 && gameRunning) {
+                mage.vy = -370;
+                spawnParticles(mage.x, GROUND_Y, "#c49bff", 10, 75);
+            }
         });
-        window.addEventListener("keyup", e => { if (e.key === "3") shieldActive = false; });
+        window.addEventListener("keyup", e => {
+            keys[e.key.toLowerCase()] = false;
+            if (e.key === "3") shieldActive = false;
+        });
 
-        // Live WebSocket connection to gesture_server.py
         function connectWS() {
             const ws = new WebSocket("ws://127.0.0.1:8765");
-            ws.onopen = () => {
-                wsStatus.textContent = "Cam: Live ONNX";
-                wsStatus.className = "pill online";
-            };
+            ws.onopen = () => { wsStatus.textContent = "Cam: Live ONNX"; wsStatus.className = "pill online"; };
             ws.onmessage = (event) => {
                 const data = JSON.parse(event.data);
                 activeSpell = data.spell || "idle";
@@ -425,28 +602,120 @@
             if (gameRunning) {
                 castCooldown = Math.max(0, castCooldown - dt);
                 healCooldown = Math.max(0, healCooldown - dt);
-                screenShake = Math.max(0, screenShake - dt * 25);
+                screenShake = Math.max(0, screenShake - dt * 26);
                 flashAlpha = Math.max(0, flashAlpha - dt * 1.2);
+                mage.castAnim = Math.max(0, mage.castAnim - dt);
 
-                spawnTimer -= dt;
-                if (spawnTimer <= 0 && spawned < TOTAL_ENEMIES && enemies.length < 3) {
-                    spawnEnemy();
-                    spawnTimer = 2.6;
+                // Mage movement
+                let move = 0;
+                if (keys["a"] || keys["arrowleft"]) move -= 1;
+                if (keys["d"] || keys["arrowright"]) move += 1;
+                mage.vx = move * mage.speed;
+                if (move !== 0) {
+                    mage.facing = move;
+                    mage.walkPhase += dt * 11;
+                    mage.stepTimer -= dt;
+                    if (mage.stepTimer <= 0 && mage.y >= GROUND_Y - 1) {
+                        spawnParticles(mage.x, GROUND_Y, chapter === 2 ? "#8ce6ff" : "#a378ff", 2, 25);
+                        mage.stepTimer = 0.14;
+                    }
+                }
+                const maxX = boss ? boss.x - 140 : W - 120;
+                mage.x = Math.max(105, Math.min(maxX, mage.x + mage.vx * dt));
+                mage.vy += 980 * dt;
+                mage.y = Math.min(GROUND_Y, mage.y + mage.vy * dt);
+                if (mage.y >= GROUND_Y) mage.vy = 0;
+
+                // Spawn regular enemies in Ch 1 & 2
+                if (chapter < 3) {
+                    spawnTimer -= dt;
+                    if (spawnTimer <= 0 && spawned < CHAPTERS[chapter].total && enemies.length < 3) {
+                        spawnEnemy();
+                        spawnTimer = CHAPTERS[chapter].spawnDelay;
+                    }
                 }
 
-                // Update projectiles
+                // Boss AI (Chapter 3)
+                if (boss) {
+                    boss.bob += dt * 2.6;
+                    boss.hitFlash = Math.max(0, boss.hitFlash - dt);
+                    boss.timer -= dt;
+                    if (boss.timer <= 0) {
+                        if (boss.phase === "shielded") {
+                            boss.phase = "charging";
+                            boss.timer = 1.45;
+                            SFX.bossCharge();
+                            addFloatText(boss.x, boss.y - 95, "⚠️ RAISE SHIELD!", "#ff6b9e");
+                        } else if (boss.phase === "charging") {
+                            boss.phase = "attacking";
+                            boss.timer = 2.6;
+                            bossBolts.push({ x: boss.x - 45, y: boss.y - 10, vx: -420, reflected: false });
+                            spawnParticles(boss.x - 45, boss.y - 10, "#ff3b7f", 24, 150);
+                        } else if (boss.phase === "attacking") {
+                            boss.phase = "vulnerable";
+                            boss.timer = 3.8;
+                            boss.weakness = boss.weakness === "fireball" ? "lightning" : "fireball";
+                        } else if (boss.phase === "vulnerable") {
+                            boss.phase = "shielded";
+                            boss.timer = 2.4;
+                        }
+                    }
+                }
+
+                // Boss Shadow Bolts (deflectable with Fist Shield!)
+                for (let i = bossBolts.length - 1; i >= 0; i--) {
+                    const b = bossBolts[i];
+                    b.x += b.vx * dt;
+                    if (Math.random() < 0.85) spawnParticles(b.x, b.y, b.reflected ? "#ffe680" : "#ff3b7f", 1, 50);
+
+                    if (!b.reflected && Math.abs(b.x - mage.x) < 48) {
+                        if (shieldActive) {
+                            b.reflected = true;
+                            b.vx = 560;
+                            SFX.deflect();
+                            spawnParticles(mage.x + 30, mage.y - 48, "#c49bff", 28, 190);
+                            addFloatText(mage.x, mage.y - 105, "DEFLECTED!!", "#ffe680");
+                            screenShake = 6;
+                        } else {
+                            hp = Math.max(0, hp - 20);
+                            combo = 0; comboText.textContent = "Chain: 0×";
+                            SFX.hit();
+                            spawnParticles(mage.x, mage.y - 45, "#ff4b6e", 26, 160);
+                            addFloatText(mage.x, mage.y - 100, "-20 HP", "#ff4b6e");
+                            screenShake = 11;
+                            bossBolts.splice(i, 1);
+                            if (hp <= 0) showDefeat();
+                            continue;
+                        }
+                    } else if (b.reflected && boss && Math.abs(b.x - boss.x) < 55) {
+                        boss.phase = "vulnerable";
+                        boss.timer = 4.2;
+                        boss.weakness = boss.weakness === "fireball" ? "lightning" : "fireball";
+                        hitBoss(60, "#ffe680", true);
+                        addFloatText(boss.x, boss.y - 110, "ARMOR SHATTERED!", "#ffe680");
+                        screenShake = 10;
+                        bossBolts.splice(i, 1);
+                        continue;
+                    }
+                    if (b.x < -40 || b.x > W + 40) bossBolts.splice(i, 1);
+                }
+
+                // Player Fireballs
                 for (let i = projectiles.length - 1; i >= 0; i--) {
                     const p = projectiles[i];
                     const tx = p.target ? p.target.x : W;
                     const ty = p.target ? p.target.y : GROUND_Y - 50;
-                    const dx = tx - p.x, dy = ty - p.y;
-                    const dist = Math.hypot(dx, dy) || 1;
+                    const dx = tx - p.x, dy = ty - p.y, dist = Math.hypot(dx, dy) || 1;
                     p.x += (dx / dist) * p.speed * dt;
                     p.y += (dy / dist) * p.speed * dt;
-                    if (Math.random() < 0.7) spawnParticles(p.x, p.y, "#ff7b29", 1, 35);
+                    if (Math.random() < 0.75) spawnParticles(p.x, p.y, "#ff7b29", 1, 40);
 
-                    if (dist < 28 || p.x > W) {
-                        if (p.target && enemies.includes(p.target)) {
+                    if (dist < 32 || p.x > W || p.x < 0) {
+                        if (p.isBossTarget && boss) {
+                            const isSuper = boss.weakness === "fireball";
+                            hitBoss(isSuper ? 90 : 30, "#ff7b29", isSuper);
+                            screenShake = 6;
+                        } else if (p.target && enemies.includes(p.target)) {
                             const isSuper = p.target.weakness === "fireball";
                             applyDamage(p.target, isSuper ? 100 : 35, "#ff7b29", isSuper);
                             screenShake = 5;
@@ -455,37 +724,49 @@
                     }
                 }
 
-                // Update enemies
+                // Enemies pursue mage
                 for (const e of enemies) {
-                    e.x -= e.speed * dt;
-                    e.bob += dt * 4;
+                    const dir = e.x > mage.x ? -1 : 1;
+                    e.x += dir * e.speed * dt;
+                    e.bob += dt * 4.2;
                     e.hitFlash = Math.max(0, e.hitFlash - dt);
-                    if (e.x <= MAGE_X + 52) {
+
+                    if (Math.hypot(e.x - mage.x, e.y - (mage.y - 42)) <= 54) {
+                        const push = e.x >= mage.x ? 1 : -1;
                         if (shieldActive) {
-                            e.x += 120;
-                            spawnParticles(MAGE_X + 52, GROUND_Y - 45, "#c49bff", 22, 160);
-                            addFloatText(MAGE_X + 55, GROUND_Y - 95, "BLOCKED!", "#c49bff");
-                            screenShake = 4;
+                            e.x += push * 135;
+                            SFX.shield();
+                            spawnParticles(mage.x + push * 40, mage.y - 45, "#c49bff", 24, 175);
+                            addFloatText(mage.x, mage.y - 98, "BLOCKED!", "#c49bff");
+                            screenShake = 5;
                         } else {
                             hp = Math.max(0, hp - 15);
-                            e.x += 75;
-                            spawnParticles(MAGE_X, GROUND_Y - 45, "#ff4b6e", 18, 130);
-                            addFloatText(MAGE_X, GROUND_Y - 95, "-15 HP", "#ff4b6e");
-                            screenShake = 8;
-                            if (hp <= 0) endGame(false);
+                            combo = 0; comboText.textContent = "Chain: 0×";
+                            e.x += push * 85;
+                            SFX.hit();
+                            spawnParticles(mage.x, mage.y - 45, "#ff4b6e", 20, 140);
+                            addFloatText(mage.x, mage.y - 98, "-15 HP", "#ff4b6e");
+                            screenShake = 9;
+                            if (hp <= 0) showDefeat();
                         }
                     }
                 }
             }
 
-            // Update ambience & VFX
-            embers.forEach(m => {
-                m.x += m.vx * dt; m.y += m.vy * dt;
-                if (m.y < 0) { m.y = GROUND_Y; m.x = Math.random() * W; }
+            // Weather & VFX
+            weather.forEach(w => {
+                if (chapter === 2) {
+                    w.x += w.vx * 0.6 * dt; w.y += w.vy * dt;
+                    if (w.y > GROUND_Y) { w.y = 0; w.x = Math.random() * W; }
+                } else {
+                    w.x += w.vx * dt; w.y -= w.vy * 0.7 * dt;
+                    if (w.y < 0) { w.y = GROUND_Y; w.x = Math.random() * W; }
+                }
             });
+            mist.forEach(m => { m.x -= m.speed * dt; if (m.x + m.w < 0) m.x = W + 60; });
             particles = particles.filter(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; return p.life > 0; });
             bolts = bolts.filter(b => { b.life -= dt; return b.life > 0; });
-            floatTexts = floatTexts.filter(t => { t.y -= 35 * dt; t.life -= dt; return t.life > 0; });
+            floatTexts = floatTexts.filter(t => { t.y -= 38 * dt; t.life -= dt; return t.life > 0; });
 
             hpFill.style.width = hp + "%";
             hpText.textContent = hp;
@@ -498,173 +779,228 @@
             ctx.save();
             if (screenShake > 0) ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake);
 
-            // Night sky gradient
+            // Chapter-themed sky
             const sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
-            sky.addColorStop(0, "#0b0818");
-            sky.addColorStop(0.6, "#1a1233");
-            sky.addColorStop(1, "#2a193d");
+            if (chapter === 1) { sky.addColorStop(0, "#090616"); sky.addColorStop(0.55, "#191033"); sky.addColorStop(1, "#2d1a44"); }
+            else if (chapter === 2) { sky.addColorStop(0, "#061124"); sky.addColorStop(0.55, "#0f2747"); sky.addColorStop(1, "#1e4266"); }
+            else { sky.addColorStop(0, "#120412"); sky.addColorStop(0.55, "#2b0b26"); sky.addColorStop(1, "#4a122e"); }
             ctx.fillStyle = sky;
             ctx.fillRect(0, 0, W, H);
 
-            // Crescent moon
-            ctx.fillStyle = "#fff1c9";
-            ctx.shadowColor = "#ffe1a0"; ctx.shadowBlur = 24;
-            ctx.beginPath(); ctx.arc(810, 82, 28, 0, Math.PI * 2); ctx.fill();
-            ctx.shadowBlur = 0;
-            ctx.fillStyle = "#100c22";
-            ctx.beginPath(); ctx.arc(822, 76, 25, 0, Math.PI * 2); ctx.fill();
+            // Moon / Blood Eclipse
+            if (chapter === 3) {
+                ctx.fillStyle = "#ff3b6b"; ctx.shadowColor = "#ff1f5a"; ctx.shadowBlur = 40;
+                ctx.beginPath(); ctx.arc(800, 88, 36, 0, Math.PI * 2); ctx.fill();
+                ctx.shadowBlur = 0; ctx.fillStyle = "#140514";
+                ctx.beginPath(); ctx.arc(800, 88, 29, 0, Math.PI * 2); ctx.fill();
+            } else {
+                ctx.fillStyle = chapter === 2 ? "#dff4ff" : "#fff1c9";
+                ctx.shadowColor = chapter === 2 ? "#9ce2ff" : "#ffe1a0"; ctx.shadowBlur = 28;
+                ctx.beginPath(); ctx.arc(805, 82, 30, 0, Math.PI * 2); ctx.fill();
+                ctx.shadowBlur = 0; ctx.fillStyle = chapter === 2 ? "#0a1b34" : "#0e0a20";
+                ctx.beginPath(); ctx.arc(818, 75, 27, 0, Math.PI * 2); ctx.fill();
+            }
 
-            // Twinkling stars
+            // Stars
             stars.forEach(s => {
-                ctx.fillStyle = `rgba(235, 225, 255, ${0.35 + 0.5 * Math.sin(t * 2 + s.phase)})`;
+                ctx.fillStyle = `rgba(235, 225, 255, ${0.3 + 0.55 * Math.sin(t * 2.2 + s.phase)})`;
                 ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
             });
 
-            // Distant hills
-            ctx.fillStyle = "#140e26";
+            // Distant silhouettes per chapter
+            ctx.fillStyle = chapter === 2 ? "#0b1c33" : chapter === 3 ? "#1f081a" : "#120c24";
             ctx.beginPath(); ctx.moveTo(0, GROUND_Y);
-            ctx.quadraticCurveTo(220, 290, 480, 340);
-            ctx.quadraticCurveTo(740, 280, W, 330);
+            ctx.lineTo(140, 265); ctx.lineTo(310, 325); ctx.lineTo(520, 250);
+            ctx.lineTo(730, 315); ctx.lineTo(890, 260); ctx.lineTo(W, 300);
             ctx.lineTo(W, GROUND_Y); ctx.closePath(); ctx.fill();
 
-            // Village Gate silhouette on the left
-            ctx.fillStyle = "#1e1733";
-            ctx.fillRect(16, 210, 68, GROUND_Y - 210);
-            ctx.fillRect(8, 198, 22, 18); ctx.fillRect(40, 198, 20, 18); ctx.fillRect(70, 198, 22, 18);
-            // Warm gate lantern glow
-            const glow = ctx.createRadialGradient(86, 285, 4, 86, 285, 52);
-            glow.addColorStop(0, "rgba(255, 195, 95, 0.9)");
-            glow.addColorStop(1, "rgba(255, 140, 40, 0)");
-            ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(86, 285, 52, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = "#ffe39e"; ctx.fillRect(82, 280, 8, 12);
+            if (chapter === 1) {
+                // Village Gate + lantern
+                ctx.fillStyle = "#1d1633";
+                ctx.fillRect(14, 205, 70, GROUND_Y - 205);
+                ctx.fillRect(6, 192, 22, 18); ctx.fillRect(38, 192, 22, 18); ctx.fillRect(70, 192, 22, 18);
+                const flicker = 48 + Math.sin(t * 14) * 5;
+                const glow = ctx.createRadialGradient(86, 285, 4, 86, 285, flicker);
+                glow.addColorStop(0, "rgba(255, 200, 100, 0.95)"); glow.addColorStop(1, "rgba(255, 140, 40, 0)");
+                ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(86, 285, flicker, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = "#ffe8a6"; ctx.fillRect(82, 280, 8, 12);
+            } else if (chapter === 2) {
+                // Frozen pine trees
+                ctx.fillStyle = "#122b47";
+                [60, 140, 360, 620, 860].forEach(px => {
+                    ctx.beginPath(); ctx.moveTo(px, 240); ctx.lineTo(px - 34, GROUND_Y); ctx.lineTo(px + 34, GROUND_Y); ctx.closePath(); ctx.fill();
+                });
+            }
 
-            // Ground
-            ctx.fillStyle = "#120d1f";
+            // Ground & mist
+            ctx.fillStyle = chapter === 2 ? "#0d1f33" : chapter === 3 ? "#170714" : "#110c1e";
             ctx.fillRect(0, GROUND_Y, W, H - GROUND_Y);
-            ctx.strokeStyle = "rgba(180, 140, 255, 0.22)";
+            mist.forEach(m => {
+                const mg = ctx.createRadialGradient(m.x + m.w / 2, m.y, 10, m.x + m.w / 2, m.y, m.w / 2);
+                mg.addColorStop(0, chapter === 2 ? "rgba(130, 210, 255, 0.14)" : chapter === 3 ? "rgba(255, 70, 130, 0.12)" : "rgba(145, 110, 215, 0.14)");
+                mg.addColorStop(1, "rgba(0,0,0,0)");
+                ctx.fillStyle = mg; ctx.fillRect(m.x, m.y - 36, m.w, 60);
+            });
+            ctx.strokeStyle = chapter === 2 ? "rgba(140, 225, 255, 0.3)" : chapter === 3 ? "rgba(255, 100, 150, 0.3)" : "rgba(186, 146, 255, 0.25)";
             ctx.beginPath(); ctx.moveTo(0, GROUND_Y); ctx.lineTo(W, GROUND_Y); ctx.stroke();
 
-            // Drifting embers
-            embers.forEach(m => {
-                ctx.fillStyle = "rgba(255, 165, 95, 0.45)";
-                ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); ctx.fill();
+            // Weather (ash / snow / void embers)
+            weather.forEach(w => {
+                ctx.fillStyle = chapter === 2 ? "rgba(220, 245, 255, 0.7)" : chapter === 3 ? "rgba(255, 90, 150, 0.5)" : "rgba(255, 165, 95, 0.45)";
+                ctx.beginPath(); ctx.arc(w.x, w.y, w.r, 0, Math.PI * 2); ctx.fill();
             });
 
+            // Glowing Rune Circle under Mage
+            const runeColor = SPELL_COLORS[activeSpell] || SPELL_COLORS.idle;
+            ctx.save();
+            ctx.translate(mage.x, GROUND_Y + 2); ctx.scale(1, 0.28);
+            ctx.strokeStyle = runeColor; ctx.lineWidth = 3; ctx.shadowColor = runeColor; ctx.shadowBlur = 16;
+            ctx.beginPath(); ctx.arc(0, 0, 38 + Math.sin(t * 4) * 2, 0, Math.PI * 2); ctx.stroke();
+            ctx.beginPath(); ctx.arc(0, 0, 24, t * 2, t * 2 + Math.PI * 1.4); ctx.stroke();
+            ctx.restore(); ctx.shadowBlur = 0;
+
             // Apprentice Mage
-            ctx.fillStyle = "#3a2566";
-            ctx.beginPath();
-            ctx.moveTo(MAGE_X, GROUND_Y - 70);
-            ctx.lineTo(MAGE_X - 22, GROUND_Y);
-            ctx.lineTo(MAGE_X + 22, GROUND_Y);
-            ctx.closePath(); ctx.fill();
-            // Hood & glowing eyes
-            ctx.fillStyle = "#4d3185";
-            ctx.beginPath(); ctx.arc(MAGE_X, GROUND_Y - 70, 16, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = "#ffd97d";
-            ctx.fillRect(MAGE_X + 4, GROUND_Y - 73, 4, 3);
-            // Staff + glowing crystal
+            const sway = Math.abs(mage.vx) > 5 ? Math.sin(mage.walkPhase) * 3 : Math.sin(t * 2.5) * 1.2;
+            const lean = mage.castAnim > 0 ? mage.facing * 8 : 0;
+            const mx = mage.x + lean, my = mage.y;
+            ctx.fillStyle = "#3c266b";
+            ctx.beginPath(); ctx.moveTo(mx, my - 72 + sway); ctx.lineTo(mx - 24 - mage.facing * 5, my); ctx.lineTo(mx + 22, my); ctx.closePath(); ctx.fill();
+            ctx.strokeStyle = "#e8b86d"; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(mx, my - 56 + sway); ctx.lineTo(mx + mage.facing * 6, my - 4); ctx.stroke();
+            ctx.fillStyle = "#52348f";
+            ctx.beginPath(); ctx.arc(mx, my - 72 + sway, 16, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#ffe082"; ctx.fillRect(mx + mage.facing * 5, my - 75 + sway, 4, 3);
+            const sx = mx + mage.facing * 26;
             ctx.strokeStyle = "#8a6642"; ctx.lineWidth = 4;
-            ctx.beginPath(); ctx.moveTo(MAGE_X + 22, GROUND_Y); ctx.lineTo(MAGE_X + 28, GROUND_Y - 76); ctx.stroke();
-            ctx.fillStyle = "#d99bff"; ctx.shadowColor = "#c77dff"; ctx.shadowBlur = 16;
-            ctx.beginPath(); ctx.arc(MAGE_X + 28, GROUND_Y - 80, 7, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(mx + mage.facing * 18, my - 2); ctx.lineTo(sx, my - 78 + sway); ctx.stroke();
+            ctx.fillStyle = runeColor; ctx.shadowColor = runeColor; ctx.shadowBlur = mage.castAnim > 0 ? 28 : 16;
+            ctx.beginPath(); ctx.arc(sx, my - 83 + sway, mage.castAnim > 0 ? 9 : 7, 0, Math.PI * 2); ctx.fill();
             ctx.shadowBlur = 0;
 
-            // Shield bubble
             if (shieldActive) {
-                ctx.strokeStyle = "#c49bff";
-                ctx.lineWidth = 3.5;
-                ctx.shadowColor = "#a86eff"; ctx.shadowBlur = 18;
-                ctx.beginPath(); ctx.arc(MAGE_X + 6, GROUND_Y - 44, 52, -Math.PI * 0.65, Math.PI * 0.65); ctx.stroke();
-                ctx.fillStyle = "rgba(180, 120, 255, 0.14)";
-                ctx.beginPath(); ctx.arc(MAGE_X + 6, GROUND_Y - 44, 52, 0, Math.PI * 2); ctx.fill();
+                ctx.strokeStyle = "#c49bff"; ctx.lineWidth = 3.5; ctx.shadowColor = "#a86eff"; ctx.shadowBlur = 20;
+                ctx.beginPath(); ctx.arc(mx, my - 44, 54, 0, Math.PI * 2); ctx.stroke();
+                ctx.fillStyle = "rgba(180, 120, 255, 0.14)"; ctx.beginPath(); ctx.arc(mx, my - 44, 54, 0, Math.PI * 2); ctx.fill();
                 ctx.shadowBlur = 0;
             }
 
-            // Enemies
-            enemies.forEach(e => {
-                const y = e.y + Math.sin(e.bob) * (e.type === "ice" ? 7 : 2);
-                if (e.type === "ice") {
-                    // Frost Wraith
-                    ctx.fillStyle = e.hitFlash > 0 ? "#ffffff" : "#5ed4ff";
-                    ctx.shadowColor = "#3ec8ff"; ctx.shadowBlur = 18;
-                    ctx.beginPath();
-                    ctx.arc(e.x, y - 14, 18, Math.PI, 0);
-                    ctx.lineTo(e.x + 20, y + 24); ctx.lineTo(e.x + 6, y + 14);
-                    ctx.lineTo(e.x - 6, y + 24); ctx.lineTo(e.x - 20, y + 14);
-                    ctx.closePath(); ctx.fill();
+            // Draw Shadow King Boss (Chapter 3)
+            if (boss) {
+                const by = boss.y + Math.sin(boss.bob) * 6;
+                // Towering dark cloak
+                ctx.fillStyle = boss.hitFlash > 0 ? "#ffffff" : "#220c2e";
+                ctx.shadowColor = "#a83bff"; ctx.shadowBlur = 24;
+                ctx.beginPath();
+                ctx.moveTo(boss.x, by - 62); ctx.lineTo(boss.x - 46, GROUND_Y); ctx.lineTo(boss.x + 46, GROUND_Y);
+                ctx.closePath(); ctx.fill();
+                ctx.shadowBlur = 0;
+                // Crowned skull/helm
+                ctx.fillStyle = "#3b1752";
+                ctx.beginPath(); ctx.arc(boss.x, by - 58, 24, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = "#ffbe73"; // Crown spikes
+                ctx.beginPath();
+                ctx.moveTo(boss.x - 22, by - 76); ctx.lineTo(boss.x - 16, by - 96); ctx.lineTo(boss.x - 6, by - 80);
+                ctx.lineTo(boss.x, by - 102); ctx.lineTo(boss.x + 6, by - 80); ctx.lineTo(boss.x + 16, by - 96);
+                ctx.lineTo(boss.x + 22, by - 76); ctx.closePath(); ctx.fill();
+                // Glowing crimson eyes
+                ctx.fillStyle = "#ff3b7f"; ctx.shadowColor = "#ff1f5a"; ctx.shadowBlur = 14;
+                ctx.fillRect(boss.x - 12, by - 62, 7, 5); ctx.fillRect(boss.x + 4, by - 62, 7, 5);
+                ctx.shadowBlur = 0;
+
+                // Boss phase visual cues
+                if (boss.phase === "shielded") {
+                    ctx.strokeStyle = "#b066ff"; ctx.lineWidth = 4; ctx.shadowColor = "#9933ff"; ctx.shadowBlur = 22;
+                    ctx.beginPath(); ctx.arc(boss.x, by - 15, 72, 0, Math.PI * 2); ctx.stroke();
                     ctx.shadowBlur = 0;
-                    ctx.fillStyle = "#0b1a2e";
-                    ctx.fillRect(e.x - 9, y - 16, 5, 5); ctx.fillRect(e.x + 1, y - 16, 5, 5);
-                } else {
-                    // Iron Golem
-                    ctx.fillStyle = e.hitFlash > 0 ? "#ffffff" : "#6c758a";
-                    ctx.fillRect(e.x - 22, y - 22, 44, 48);
-                    ctx.fillStyle = "#485063";
-                    ctx.fillRect(e.x - 16, y - 38, 32, 20);
-                    ctx.fillStyle = "#ff6b6b"; ctx.shadowColor = "#ff4d4d"; ctx.shadowBlur = 10;
-                    ctx.fillRect(e.x - 10, y - 31, 16, 4);
+                    ctx.font = "bold 15px Segoe UI"; ctx.textAlign = "center"; ctx.fillStyle = "#d9b3ff";
+                    ctx.fillText("🛡️ DARK SHIELD UP", boss.x, by - 115);
+                } else if (boss.phase === "charging") {
+                    const pulse = 18 + Math.sin(t * 25) * 6;
+                    ctx.fillStyle = "#ff3b7f"; ctx.shadowColor = "#ff1f5a"; ctx.shadowBlur = 26;
+                    ctx.beginPath(); ctx.arc(boss.x - 48, by - 10, pulse, 0, Math.PI * 2); ctx.fill();
                     ctx.shadowBlur = 0;
+                    ctx.font = "bold 16px Segoe UI"; ctx.textAlign = "center"; ctx.fillStyle = "#ff85ad";
+                    ctx.fillText("⚠️ SHADOW BOLT — USE FIST SHIELD!", boss.x - 30, by - 115);
+                } else if (boss.phase === "vulnerable") {
+                    ctx.font = "bold 22px Segoe UI"; ctx.textAlign = "center"; ctx.fillStyle = "#ffe680";
+                    ctx.fillText(boss.weakness === "fireball" ? "🔥 STRIKE WITH FIREBALL!" : "⚡ STRIKE WITH LIGHTNING!", boss.x - 20, by - 115);
                 }
 
-                // Weakness icon above head
-                ctx.font = "bold 18px Segoe UI";
-                ctx.textAlign = "center";
-                ctx.fillText(e.weakness === "fireball" ? "🔥" : "⚡", e.x, y - 50);
+                // Boss HP bar across top of arena
+                ctx.fillStyle = "rgba(0,0,0,0.65)"; ctx.fillRect(280, 18, 400, 14);
+                const grad = ctx.createLinearGradient(280, 0, 680, 0);
+                grad.addColorStop(0, "#ff2e63"); grad.addColorStop(1, "#b53dff");
+                ctx.fillStyle = grad; ctx.fillRect(280, 18, 400 * (boss.hp / boss.maxHp), 14);
+                ctx.strokeStyle = "rgba(255,200,255,0.4)"; ctx.strokeRect(280, 18, 400, 14);
+                ctx.font = "bold 12px Segoe UI"; ctx.textAlign = "center"; ctx.fillStyle = "#fff";
+                ctx.fillText(`THE SHADOW KING — ${boss.hp} / ${boss.maxHp}`, 480, 46);
+            }
 
-                // Mini HP bar
-                ctx.fillStyle = "rgba(0,0,0,0.6)";
-                ctx.fillRect(e.x - 22, y - 44, 44, 5);
+            // Boss Shadow Bolts
+            bossBolts.forEach(b => {
+                ctx.fillStyle = b.reflected ? "#ffe680" : "#ff2e63";
+                ctx.shadowColor = b.reflected ? "#ffb84d" : "#ff1f5a"; ctx.shadowBlur = 26;
+                ctx.beginPath(); ctx.arc(b.x, b.y, 17, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(b.x, b.y, 7, 0, Math.PI * 2); ctx.fill();
+                ctx.shadowBlur = 0;
+            });
+
+            // Regular Enemies
+            enemies.forEach(e => {
+                const y = e.y + Math.sin(e.bob) * (e.type === "ice" ? 8 : 2.5);
+                if (e.type === "ice") {
+                    ctx.fillStyle = e.hitFlash > 0 ? "#ffffff" : "#5ed4ff";
+                    ctx.shadowColor = "#3ec8ff"; ctx.shadowBlur = 20;
+                    ctx.beginPath(); ctx.arc(e.x, y - 16, 19, Math.PI, 0);
+                    ctx.lineTo(e.x + 22, y + 26); ctx.lineTo(e.x + 8, y + 14); ctx.lineTo(e.x - 4, y + 26); ctx.lineTo(e.x - 20, y + 14);
+                    ctx.closePath(); ctx.fill(); ctx.shadowBlur = 0;
+                    ctx.fillStyle = "#08172b"; ctx.fillRect(e.x - 9, y - 18, 5, 5); ctx.fillRect(e.x + 2, y - 18, 5, 5);
+                } else {
+                    ctx.fillStyle = e.hitFlash > 0 ? "#ffffff" : "#677085";
+                    ctx.fillRect(e.x - 24, y - 22, 48, 48);
+                    ctx.fillStyle = "#454d61"; ctx.fillRect(e.x - 16, y - 40, 32, 22);
+                    ctx.beginPath(); ctx.moveTo(e.x - 16, y - 34); ctx.lineTo(e.x - 26, y - 46); ctx.lineTo(e.x - 10, y - 40); ctx.fill();
+                    ctx.beginPath(); ctx.moveTo(e.x + 16, y - 34); ctx.lineTo(e.x + 26, y - 46); ctx.lineTo(e.x + 10, y - 40); ctx.fill();
+                    ctx.fillStyle = "#ff5c5c"; ctx.shadowColor = "#ff4040"; ctx.shadowBlur = 12;
+                    ctx.fillRect(e.x - 10, y - 32, 18, 4); ctx.shadowBlur = 0;
+                }
+                ctx.font = "bold 18px Segoe UI"; ctx.textAlign = "center";
+                ctx.fillText(e.weakness === "fireball" ? "🔥" : "⚡", e.x, y - 54);
+                ctx.fillStyle = "rgba(0,0,0,0.65)"; ctx.fillRect(e.x - 22, y - 47, 44, 5);
                 ctx.fillStyle = e.type === "ice" ? "#5ed4ff" : "#ff9f6b";
-                ctx.fillRect(e.x - 22, y - 44, 44 * (e.hp / e.maxHp), 5);
+                ctx.fillRect(e.x - 22, y - 47, 44 * (e.hp / e.maxHp), 5);
             });
 
-            // Fireball projectiles
+            // Player Fireballs & Lightning
             projectiles.forEach(p => {
-                ctx.fillStyle = "#ffb84d"; ctx.shadowColor = "#ff5e1a"; ctx.shadowBlur = 22;
+                ctx.fillStyle = "#ffb84d"; ctx.shadowColor = "#ff5e1a"; ctx.shadowBlur = 24;
                 ctx.beginPath(); ctx.arc(p.x, p.y, 13, 0, Math.PI * 2); ctx.fill();
-                ctx.fillStyle = "#fff5cc";
-                ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = "#fff7d1"; ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, Math.PI * 2); ctx.fill();
                 ctx.shadowBlur = 0;
             });
-
-            // Lightning bolts
             bolts.forEach(b => {
-                ctx.strokeStyle = "#9ef4ff"; ctx.lineWidth = 4;
-                ctx.shadowColor = "#42dcff"; ctx.shadowBlur = 20;
-                ctx.beginPath();
-                ctx.moveTo(b.x, 0);
-                ctx.lineTo(b.x - 16, b.y * 0.35);
-                ctx.lineTo(b.x + 14, b.y * 0.65);
-                ctx.lineTo(b.x, b.y);
-                ctx.stroke();
+                ctx.strokeStyle = "#a6f6ff"; ctx.lineWidth = 4; ctx.shadowColor = "#42dcff"; ctx.shadowBlur = 22;
+                ctx.beginPath(); ctx.moveTo(b.x, 0); ctx.lineTo(b.x - 18, b.y * 0.35); ctx.lineTo(b.x + 16, b.y * 0.65); ctx.lineTo(b.x, b.y); ctx.stroke();
                 ctx.shadowBlur = 0;
             });
 
-            // Particles
+            // Particles & combat text
             particles.forEach(p => {
                 ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
-                ctx.fillStyle = p.color;
-                ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
             });
             ctx.globalAlpha = 1;
-
-            // Floating combat text
             floatTexts.forEach(ft => {
                 ctx.globalAlpha = Math.max(0, ft.life);
-                ctx.font = "bold 16px Segoe UI";
-                ctx.textAlign = "center";
-                ctx.fillStyle = ft.color;
+                ctx.font = "bold 16px Segoe UI"; ctx.textAlign = "center"; ctx.fillStyle = ft.color;
                 ctx.fillText(ft.text, ft.x, ft.y);
             });
             ctx.globalAlpha = 1;
 
             if (flashAlpha > 0) {
-                ctx.fillStyle = flashColor;
-                ctx.globalAlpha = flashAlpha;
-                ctx.fillRect(0, 0, W, H);
-                ctx.globalAlpha = 1;
+                ctx.fillStyle = flashColor; ctx.globalAlpha = flashAlpha;
+                ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
             }
-
             ctx.restore();
         }
 
