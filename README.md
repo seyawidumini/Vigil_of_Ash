@@ -2,6 +2,8 @@
 
 A dark-fantasy HTML5 Canvas browser game where you defend Ashenvale from ice wraiths, iron golems, and the Shadow King by casting spells with real-time hand gestures on a webcam—powered by a custom-trained **MobileNetV3-small** classifier running locally on a CPU-only Intel i3 laptop at **4.40 ms/frame (227.4 FPS)**.
 
+🎮 **[Play Vigil of Ash Live in Your Browser](https://seyawidumini.github.io/Vigil_of_Ash/)**
+
 > **[Add your 30–60s demo video or GIF link here once recorded]**
 
 ## Why I Built This
@@ -50,7 +52,13 @@ Exported the trained PyTorch model to ONNX (`5.82 MB`, max numerical diff `0.000
 - **Hand-crop ROI preprocessing** (detecting the hand bounding box before classification) to further reduce background sensitivity on `fist` and `thumbs_up`.
 - **ONNX Runtime Web** port so recruiters can play directly in the browser without running the local Python WebSocket server.
 
-## Run Locally
+## Deployment / How to Run
+
+### Hosted Browser Version (GitHub Pages)
+The hosted version at [https://seyawidumini.github.io/Vigil_of_Ash/](https://seyawidumini.github.io/Vigil_of_Ash/) runs `models/mobilenetv3_hybrid.onnx` **100% client-side in the browser** using **ONNX Runtime Web (WASM, ~53 ms per frame on an Intel i3 CPU)** with zero backend server—just allow webcam access when starting an act (or use keys `1–4` as a fallback).
+
+### Run Locally (Python WebSocket Server)
+`gesture_server.py` remains available for local Python WebSocket runs (`?ws=1`):
 ```bash
 python -m venv venv
 # Windows PowerShell:
@@ -60,4 +68,5 @@ pip install -r requirements.txt
 # 1. Start the live ONNX gesture server (ws://127.0.0.1:8765)
 python gesture_server.py
 
-# 2. Open game/index.html in Chrome or Edge and click "Begin Chapter I"
+# 2. Open game/index.html?ws=1 in Chrome or Edge and click "Begin Act I"
+```
